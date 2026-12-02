@@ -194,6 +194,17 @@
     .school-facts dt { color: var(--green-dark); font-weight: 800; }
     .school-facts dd { margin: 0; color: #56645c; }
     .school-empty { grid-column: 1/-1; margin: 0; padding: 14px; border-radius: 8px; background: #f7faf3; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .sport-report, .ip-card { margin-top: 12px; padding: 12px; border: 1px solid #dce5d8; border-radius: 10px; background: rgba(255,255,255,.68); }
+    .sport-report h4, .ip-card h3 { margin: 0 0 8px; font-size: 12px; }
+    .metric-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+    .metric-item { padding: 8px; border-radius: 8px; background: #f7faf3; }
+    .metric-item span { display:block; color: var(--muted); font-size:8px; }
+    .metric-item strong { display:block; margin-top:3px; font-size:10px; }
+    .sport-tip, .ip-card p, .ip-card li { color:#56645c; font-size:9px; line-height:1.6; }
+    .ip-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin:9px 0; }
+    .ip-options label { padding:8px; border:1px solid #dfe7da; border-radius:8px; background:#fff; font-size:9px; }
+    .ip-options input { width:auto; min-height:auto; margin-right:5px; }
+    .ip-feedback { margin-top:8px; padding:9px; border-radius:8px; background:var(--soft-green); color:var(--green-dark); font-size:9px; line-height:1.55; }
     .school-item a, .detail-source { color: var(--green); font-size: 9px; font-weight: 800; text-underline-offset: 3px; }
     .requirement-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 14px; }
     .requirement-card { padding: 11px; border-radius: 8px; background: var(--soft-green); }
@@ -361,9 +372,22 @@
           <form id="player-form" class="panel form-panel">
             <div class="panel-top"><h3 data-i18n="formTitle">球员与学习概况</h3><span class="step-tag" data-i18n="formTime">约需 2 分钟</span></div>
 
-            <div class="group-title" data-i18n="physicalGroup">身体素质概况</div>
+            <div class="group-title" data-i18n="physicalGroup">运动专项与身体素质</div>
             <p class="field-note" data-i18n="optionalMeasuresNote">所有测量均可选填；没有可靠数据时请留空，报告会标记为“未测量”。</p>
             <div class="form-grid">
+              <div class="field"><label for="sport"><span data-i18n="sportLabel">运动专项</span> <span class="unit" data-i18n="required">必填</span></label>
+                <select id="sport" name="sport" required>
+                  <option value="" data-i18n="selectSport">请选择运动</option>
+                  <option value="football" data-i18n="sportFootball">足球</option>
+                  <option value="basketball" data-i18n="sportBasketball">篮球</option>
+                  <option value="tennis" data-i18n="sportTennis">网球</option>
+                  <option value="golf" data-i18n="sportGolf">高尔夫</option>
+                  <option value="swimming" data-i18n="sportSwimming">游泳</option>
+                  <option value="athletics" data-i18n="sportAthletics">田径</option>
+                  <option value="volleyball" data-i18n="sportVolleyball">排球</option>
+                </select>
+                <p class="hint" data-i18n="sportHint">评估指标会依据运动专项调整；未选择运动不会生成专项报告。</p>
+              </div>
               <div class="field"><label for="age-band"><span data-i18n="ageLabel">年龄</span> <span class="unit" data-i18n="required">必填</span></label>
                 <select id="age-band" name="ageBand" required><option value="" data-i18n="selectAge">请选择年龄</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option></select>
                 <p class="hint" data-i18n="ageHint">仅用于匹配教育阶段：13–15 岁中学，16 岁过渡，17–18 岁大学。</p>
@@ -470,6 +494,22 @@
         <p class="dialog-warning" id="dialog-warning"></p>
       </dialog>
 
+      <section class="below" id="ip-building">
+        <article class="panel ip-card">
+          <div class="eyebrow" data-i18n="ipEyebrow">04 / 青少年运动 IP</div>
+          <h3 data-i18n="ipTitle">把训练成长转化为负责任的个人品牌。</h3>
+          <p data-i18n="ipIntro">NextGen Sport 可帮助年轻运动员在监护人参与下规划个人作品集、训练内容、赛事记录与品牌合作；不承诺粉丝、赞助或收入。</p>
+          <div class="ip-options">
+            <label><input type="checkbox" name="ipGoal" value="profile" data-i18n-aria="ipProfileGoal"><span data-i18n="ipProfileGoal">个人作品集</span></label>
+            <label><input type="checkbox" name="ipGoal" value="content" data-i18n-aria="ipContentGoal"><span data-i18n="ipContentGoal">内容创作</span></label>
+            <label><input type="checkbox" name="ipGoal" value="sponsor" data-i18n-aria="ipSponsorGoal"><span data-i18n="ipSponsorGoal">合规赞助探索</span></label>
+            <label><input type="checkbox" name="ipGoal" value="community" data-i18n-aria="ipCommunityGoal"><span data-i18n="ipCommunityGoal">运动社区</span></label>
+          </div>
+          <button type="button" class="demo-button" id="ip-feedback" data-i18n="ipFeedbackButton">生成个人品牌反馈</button>
+          <div class="ip-feedback" id="ip-feedback-output" role="status" aria-live="polite" data-i18n="ipFeedbackDefault">选择一项或多项方向，获得本地演示反馈。不会保存姓名、肖像或社交账号。</div>
+        </article>
+      </section>
+
       <section class="below" id="pathways">
         <article class="panel info-card">
           <div class="eyebrow" data-i18n="pathwaysEyebrow">02 / 落实规划</div>
@@ -557,6 +597,18 @@
           assessmentCopy: "请使用近期并在安全条件下测得的数据。估算值也可以——这只是开启交流的起点，不是选拔或医疗评估。",
           formTitle: "球员与学习概况", formTime: "约需 2 分钟", physicalGroup: "身体素质概况",
           ageLabel: "年龄", required: "必填", selectAge: "请选择年龄", optional: "选填", preferNot: "不想填写", ageHint: "用于匹配教育阶段：13–15 岁中学，16 岁过渡，17–18 岁大学。",
+          sportLabel: "运动专项", selectSport: "请选择运动", sportHint: "评估指标会依据运动专项调整；未选择运动不会生成专项报告。",
+          sportFootball: "足球", sportBasketball: "篮球", sportTennis: "网球", sportGolf: "高尔夫", sportSwimming: "游泳", sportAthletics: "田径", sportVolleyball: "排球",
+          ipEyebrow: "04 / 青少年运动 IP", ipTitle: "把训练成长转化为负责任的个人品牌。",
+          ipIntro: "NextGen Sport 可帮助年轻运动员在监护人参与下规划个人作品集、训练内容、赛事记录与品牌合作；不承诺粉丝、赞助或收入。",
+          ipProfileGoal: "个人作品集", ipContentGoal: "内容创作", ipSponsorGoal: "合规赞助探索", ipCommunityGoal: "运动社区",
+          ipFeedbackButton: "生成个人品牌反馈",
+          ipFeedbackDefault: "选择一项或多项方向，获得本地演示反馈。不会保存姓名、肖像或社交账号。",
+          ipNeedGuardian: "未成年人发布前应取得监护人同意，并使用合规肖像、品牌授权和数据最小化。",
+          ipProfileOutput: "作品集建议：整理训练记录、比赛履历、学业概况和教练参考，不公开住址、联系方式或未成年人信息。",
+          ipContentOutput: "内容建议：每周只发布少量训练、学习与成长内容；发布前由监护人审核，避免夸张表现或承诺。",
+          ipSponsorOutput: "赞助探索：先核对当地未成年人赞助、税务、肖像权、学校及体育组织规则；先披露，后合作。",
+          ipCommunityOutput: "社区建议：建立面向青少年的健康训练与学业交流；避免公开私密位置和可识别活动轨迹。",
           heightLabel: "身高", wingspanLabel: "臂展", jumpLabel: "原地纵跳", sprintLabel: "20 米冲刺", shuttleLabel: "5–10–5 折返跑",
           cm: "厘米", seconds: "秒",
           heightPlaceholder: "例如：178", wingspanPlaceholder: "例如：184", jumpPlaceholder: "例如：42", sprintPlaceholder: "例如：3.6", shuttlePlaceholder: "例如：5.2",
@@ -568,7 +620,7 @@
           gradesStrong: "多数为 A / 优秀水平", gradesMixed: "多数为 B / 中上水平", gradesSupport: "需要学业支持",
           notSure: "暂不确定", englishLabel: "英语学习准备度", englishAdvanced: "可以适应英语授课",
           englishDeveloping: "仍在提升英语能力", englishUnknown: "暂不确定 / 其他语言",
-          sportParticipationLabel: "篮球参与经历", sportUnknown: "暂不确定", sportNew: "刚开始 / 休闲参与",
+          sportParticipationLabel: "运动参与经历", sportUnknown: "暂不确定", sportNew: "刚开始 / 休闲参与",
           sportSchool: "校队或校内项目", sportClub: "俱乐部 / 社区球队", sportCompetitive: "高水平或代表队经历",
           regionLabel: "优先了解哪个地区？", regionAny: "愿意比较不同地区", unitedStates: "美国", canada: "加拿大", unitedKingdom: "英国",
           budgetLabel: "预算规划", budgetFlexible: "预算较灵活 / 重视奖助学金",
@@ -651,6 +703,16 @@
           schoolBasketballLabel: "篮球路径", schoolCostLabel: "费用 / 支持",
           noSchoolMatchAge: "当前年龄阶段没有可靠匹配的示例。请调整年龄段或向当地教育部门咨询。",
           schoolProfileNote: "仅作透明比较，不构成学校排名。",
+          schoolBudgetTitle: "家庭预算与奖助摘要",
+          schoolBudgetSecondary: "待官方确认：学费、寄宿/监护、保险、交通和申请费按目标学校年级及申请季逐项询价；不提供虚构数字。",
+          schoolBudgetUniversity: "待官方确认：国际生学费、生活费、住宿、医疗保险及付款周期按课程/入学年核验；奖学金和体育资助须查看官方资格、截止日期、竞争性和是否可与他项资助叠加。",
+          schoolAidStatus: "奖助状态：未承诺；可能提供的奖学金或经济援助不等于体育招募或录取。",
+          schoolDocumentsTitle: "申请文书与材料清单",
+          schoolDocumentsSecondary: "成绩单/在读证明、出生证明或护照副本、学校推荐信、个人陈述或学生介绍、英语能力材料（如适用）、监护人与住宿材料、运动履历或比赛录像（仅在学校核验需要时）。",
+          schoolDocumentsUniversity: "高中成绩单与毕业证明、课程先修证明、学校推荐信、个人陈述/动机信、英语或其他语言成绩、作品集（如课程要求）、赛事履历和比赛录像、监护人/签证材料（未成年适用）。",
+          schoolProcessTitle: "申请流程与时间提醒",
+          schoolProcessSecondary: "先核对年级/入学季，再提交材料和面试评估，确认监护人、寄宿、签证和体育试训；截止日期逐校在当年官方页面核实。",
+          schoolProcessUniversity: "先核对资格与专业先修课，再按申请平台提交，安排语言成绩、推荐信、面试/作品集和财力证明；最后确认录取、体育资格、住宿、签证和存款时间。",
           academicsHeading: "学术与入学", athleticsHeading: "篮球与校队途径",
           languageHeading: "授课语言", otherHeading: "费用、支持与签证",
           detailSourceAthletics: "官方篮球 / 运动组织信息 ↗", detailSourceVisa: "官方未成年人签证信息 ↗",
@@ -746,6 +808,18 @@
           assessmentCopy: "Use recent results measured safely. Estimates are fine—this is a conversation starter, not a tryout or medical assessment.",
           formTitle: "Player & study profile", formTime: "ABOUT 2 MIN", physicalGroup: "Physical snapshot",
           ageLabel: "Age", required: "required", selectAge: "Select age", optional: "optional", preferNot: "Prefer not to say", ageHint: "Select an education stage: secondary at 13–15, transition at 16, university at 17–18.",
+          sportLabel: "Sport", selectSport: "Select sport", sportHint: "The report uses sport-specific indicators; a sport must be selected before creating a sport-specific report.",
+          sportFootball: "Football / soccer", sportBasketball: "Basketball", sportTennis: "Tennis", sportGolf: "Golf", sportSwimming: "Swimming", sportAthletics: "Track & field", sportVolleyball: "Volleyball",
+          ipEyebrow: "04 / Youth athlete IP", ipTitle: "Turn athletic growth into a responsible personal brand.",
+          ipIntro: "NextGen Sport can help young athletes plan a portfolio, training content, competition record, and brand partnerships with guardian involvement; no audience, sponsor, or income is guaranteed.",
+          ipProfileGoal: "Portfolio", ipContentGoal: "Content creation", ipSponsorGoal: "Responsible sponsorship", ipCommunityGoal: "Athlete community",
+          ipFeedbackButton: "Generate brand feedback",
+          ipFeedbackDefault: "Choose one or more directions for local demo feedback. No name, portrait, or social account is stored.",
+          ipNeedGuardian: "A minor should receive guardian consent before publishing, with compliant image, brand, and data-minimization practices.",
+          ipProfileOutput: "Portfolio: organize training logs, match/competition history, academics, and coach references without publishing a home address, contact details, or private minor information.",
+          ipContentOutput: "Content: publish limited training, learning, and growth updates. Have a guardian review them before posting and avoid exaggerated claims or guaranteed outcomes.",
+          ipSponsorOutput: "Sponsorship: verify local minor-sponsorship, tax, image-rights, school, and sports rules before outreach; disclose partnerships clearly.",
+          ipCommunityOutput: "Community: build respectful youth training and academic discussion; avoid revealing private locations or identifiable activity patterns.",
           heightLabel: "Height", wingspanLabel: "Wingspan", jumpLabel: "Standing vertical jump", sprintLabel: "20 m sprint", shuttleLabel: "5–10–5 shuttle",
           cm: "cm", seconds: "seconds",
           heightPlaceholder: "e.g. 178", wingspanPlaceholder: "e.g. 184", jumpPlaceholder: "e.g. 42", sprintPlaceholder: "e.g. 3.6", shuttlePlaceholder: "e.g. 5.2",
@@ -757,7 +831,7 @@
           gradesStrong: "Mostly A / top band", gradesMixed: "Mostly B / middle-high band", gradesSupport: "Need academic support",
           notSure: "Not sure yet", englishLabel: "English readiness", englishAdvanced: "Comfortable studying in English",
           englishDeveloping: "Building confidence", englishUnknown: "Not sure / another language",
-          sportParticipationLabel: "Basketball experience", sportUnknown: "Not sure", sportNew: "New / recreational",
+          sportParticipationLabel: "Sport participation", sportUnknown: "Not sure", sportNew: "New / recreational",
           sportSchool: "School team or program", sportClub: "Club / community team", sportCompetitive: "High-level or representative experience",
           regionLabel: "Where to explore first?", regionAny: "Open to comparing regions", unitedStates: "United States", canada: "Canada", unitedKingdom: "United Kingdom",
           budgetLabel: "Budget planning", budgetFlexible: "Flexible / scholarships matter",
@@ -840,6 +914,16 @@
           schoolBasketballLabel: "Basketball pathway", schoolCostLabel: "Cost / support",
           noSchoolMatchAge: "No sourced example is currently matched to this age stage. Adjust the age band or ask the local education authority.",
           schoolProfileNote: "Transparent comparison only; not a school ranking.",
+          schoolBudgetTitle: "Family budget & aid summary",
+          schoolBudgetSecondary: "Official confirmation required: obtain tuition, boarding/guardianship, insurance, travel, and application fees for the target grade/intake; no invented amount.",
+          schoolBudgetUniversity: "Official confirmation required: verify international tuition, living, housing, insurance, and payment cycle for the course/intake; scholarships and athletic aid need eligibility, deadline, competitiveness, and stacking rules checked officially.",
+          schoolAidStatus: "Aid status: no guarantee; possible scholarships or aid do not imply athletic recruiting or admission.",
+          schoolDocumentsTitle: "Application documents",
+          schoolDocumentsSecondary: "Transcripts/current enrollment, birth or passport copy, school recommendation, student statement or introduction, English evidence if applicable, guardian and housing documents, and athletics record/video only if the school asks for it.",
+          schoolDocumentsUniversity: "Secondary transcripts and graduation evidence, prerequisite evidence, school references, personal statement, English/other language evidence, portfolio where required, competition record/video, and guardian/visa documents for minors.",
+          schoolProcessTitle: "Process & timing",
+          schoolProcessSecondary: "Confirm grade/intake, submit documents and assessments, then verify guardianship, housing, visa, and basketball/team tryouts. Use the current official deadline for each school.",
+          schoolProcessUniversity: "Check eligibility and course prerequisites, apply through the official route, arrange language evidence, references, interview/portfolio and financial evidence, then confirm offer, athletic eligibility, housing, visa, and deposit timing.",
           academicsHeading: "Academic entry", athleticsHeading: "Basketball & school teams",
           languageHeading: "Teaching language", otherHeading: "Cost, support & visa",
           detailSourceAthletics: "Official basketball / sport organization ↗", detailSourceVisa: "Official visa information for minors ↗",
@@ -1266,6 +1350,37 @@
         japan: [["detailSourceAthletics", "https://univas.jp/"]]
       };
 
+      const sportProfiles = {
+        football: {
+          zh: { name: "足球", metrics: [["Yo‑Yo/间歇跑", "间歇跑表现及恢复条件，未测可跳过；不使用虚构统一评分线。"], ["重复冲刺", "使用相同距离和恢复间隔记录冲刺与疲劳变化。"], ["球类技术", "教练观察传控、接应、跑位和比赛决策；主观观察，不作录取承诺。"]], training: "每周可在合格教练下安排2–3次技术与体能课，冲刺前充分热身，避免连续高强度日；力量训练需动作合格并留恢复，疼痛或疲劳加重应暂停。", basis: "专项指标以教练可重复记录为原则，不等同国际常模。" },
+          en: { name: "Football / soccer", metrics: [["Interval / repeat-sprint", "Record repeat-sprint and recovery consistency with an agreed protocol; no invented universal cutoff."], ["Repeated sprint", "Use the same distance and recovery interval to track fatigue across repetitions."], ["Ball/decision skills", "Qualified-coach observations of passing, receiving, movement, and decisions; not admissions evidence."]], training: "Under a qualified coach, aim for 2–3 integrated skill/fitness sessions weekly, warm up before sprint work, avoid consecutive high-load days, use age-appropriate form-first strength work, and stop for pain or excessive fatigue.", basis: "Sport-specific metrics are repeatable coach observations, not a universal norm." }
+        },
+        basketball: {
+          zh: { name: "篮球", metrics: [["纵跳与起跳", "原地纵跳和落地控制；需成年或教练监督，未测标未测量。"], ["冲刺与变向", "20米冲刺和折返跑；同一场地、起跑方式及计时设置。"], ["臂展与球技", "臂展和接触球训练可作综合背景，不与肌肉量或录取挂钩。"]], training: "每周在合格教练指导下安排2–3次非高负荷力量与篮筐动作训练，重视落地和发力控制；冲刺和跳跃分开安排，恢复充足，避免疼痛或疲劳累积。", basis: "纵跳、冲刺等区间只为本页示例，不是经年龄校正的选拔标准。" },
+          en: { name: "Basketball", metrics: [["Vertical jump/control", "Standing vertical and landing control; supervised by an adult or qualified coach; blank means not measured."], ["Sprint & change of direction", "20 m sprint and shuttle with consistent surface, start, and timing."], ["Reach & skill", "Wingspan and ball-handling observations are contextual only and not tied to muscle mass or admissions."]], training: "With a qualified coach, plan 2–3 low-to-moderate strength and shooting-movement sessions weekly, prioritize landing mechanics, separate high-jump/sprint days, and include recovery. Stop for pain or excessive fatigue.", basis: "Jump/sprint ranges are illustrative only, not age-adjusted selection standards." }
+        },
+        tennis: {
+          zh: { name: "网球", metrics: [["侧向变向", "记录先发球、后变向和重复侧滑中的完成质量；距时需一致。"], ["肩肘负荷与力量", "用握力和教练动作评估作补充，不把握力等同网球水平。"], ["专项耐力", "短距离重复冲刺及间歇恢复，按教练和场地规则安全执行。"]], training: "每周分开安排击球技术、低冲击耐力与肩后侧链力量；避免连续高容量发球，手臂、肩、肘或腰疼痛应停止并由医疗或合格教练评估。", basis: "网球指标不来自本页固定常模，应由教练和安全协议解释。" },
+          en: { name: "Tennis", metrics: [["Lateral change", "Record lateral movement and repeat-change quality with consistent setup."], ["Upper-limb load", "Use handgrip and coach movement observations as context, not tennis-level scores."], ["Specialist endurance", "Short repeat-sprint/recovery sessions performed safely under coach supervision."]], training: "Separate stroke practice, low-impact endurance, and posterior shoulder/rotator work across the week. Avoid repeated high-volume serving; stop with arm, shoulder, elbow, or back pain and seek qualified assessment.", basis: "Tennis indicators are coach-observation tools, not fixed norms." }
+        },
+        golf: {
+          zh: { name: "高尔夫", metrics: [["转髋与稳定性", "教练观察转体、平衡和重复动作一致性；无统一体测分数。"], ["握力与核心控制", "握力仅作力量参考，核心动作应由合格教练评估。"], ["步行耐力与恢复", "耐力和恢复记录，结合比赛行程与设备负荷，不自行设门槛。"]], training: "以技术、平衡和核心控制为先；力量训练避免过快增加挥杆负荷，安排柔韧性、恢复和步行耐力，发生疼痛时停止。", basis: "高尔夫评估优先动作一致性，而不是肌肉量或通用分数。" },
+          en: { name: "Golf", metrics: [["Rotation/stability", "Coach-observed turn, balance, and repeatability; no universal score."], ["Grip/core control", "Handgrip only as contextual strength data; core mechanics need qualified observation."], ["Walk endurance/recovery", "Track course-walk endurance and recovery without invented thresholds."]], training: "Prioritize mechanics, balance, and core control. Progress strength slowly, avoid rapid swing-load increases, and include mobility, recovery, and walking endurance. Stop for pain.", basis: "Golf evaluation prioritizes repeatable mechanics rather than muscle mass or a universal score." }
+        },
+        swimming: {
+          zh: { name: "游泳", metrics: [["短程冲刺", "在教练监督下记录短池/长池划段一致性，不混合距离。"], ["水中技术与耐力", "教练观察呼吸、划臂、打腿和配合；不使用陆上常模替代。"], ["肩部力量与活动度", "握力/肩部活动度只作安全背景，疼痛应暂停游泳和力量训练。"]], training: "技术和有氧游泳应分阶段增加距离与强度；安排肩部稳定、核心和陆上力量，足够休息，若肩、颈或腰疼痛应停止并由合格人员评估。", basis: "游泳必须按泳池、泳姿、距离和计时设置区分，结果不能跨项目直接比较。" },
+          en: { name: "Swimming", metrics: [["Sprint repeats", "Under coach supervision, record repeat-sprint consistency but keep pool length and stroke separate."], ["Technique/endurance", "Coach observation of breathing, stroke, kick, and pacing—not land-based norms."], ["Shoulder strength/mobility", "Grip/shoulder mobility as safety context; stop for pain."]], training: "Progress technical and aerobic swimming gradually, separate pool loads across strokes/distances, and include shoulder-stability, core, and land strength. Stop with shoulder, neck, or back pain and seek qualified review.", basis: "Swimming results must be interpreted by stroke, pool length, distance, and protocol." }
+        },
+        athletics: {
+          zh: { name: "田径", metrics: [["项目冲刺/耐力", "短跑、中长跑或跳跃项目分开记录；不要用一个速度分数概括田径。"], ["跳跃与落地", "跳跃训练只在安全区域，评估起跳和落地稳定，不设虚构门槛。"], ["项目力量", "按合格教练选择相应力量动作，以动作质量和恢复为先。"]], training: "先由教练确定竞赛项目和适龄负荷，再分配技术、速度/耐力、力量和恢复；避免在未准备期同时增加量和强度，疼痛时停止。", basis: "田径项目差异大，指标应按具体专项解释，不存在统一单一常模。" },
+          en: { name: "Track & field", metrics: [["Event sprint/endurance", "Separate sprint, middle/long distance, and jumping protocols; do not summarize track with one speed score."], ["Jump/landing", "Perform supervised; assess takeoff and landing quality without invented thresholds."], ["Event strength", "Use coach-selected strength mechanics with form and recovery priority."]], training: "First define the event and age-appropriate load with a qualified coach, then balance technique, speed/endurance, strength, and recovery. Do not increase volume and intensity together; stop for pain.", basis: "Track events vary greatly; results need event-specific interpretation." }
+        },
+        volleyball: {
+          zh: { name: "排球", metrics: [["起跳与落地", "记录垂直起跳、落地稳定和重复动作，不用肌肉量评分。"], ["侧向移动与反应", "短距离侧移、接应和变向完成质量，场地与起点一致。"], ["肩与手臂负荷", "教练观察扣/传球动作和肩肘负荷，握力只作一般力量背景。"]], training: "每周将跳跃、球技、力量分开安排，重视落地与膝踝控制；扣球和发球日减少重复高负荷，并安排肩部稳定、恢复和疼痛监测。", basis: "排球指标应结合位置、年龄和教练观察，不构成招募或录取标准。" },
+          en: { name: "Volleyball", metrics: [["Jump/landing", "Record vertical jump, landing stability, and repeat quality; never score from muscle mass."], ["Lateral reaction", "Repeat short lateral movement and change of direction with consistent setup."], ["Shoulder/arm load", "Coach observation of spiking/passing mechanics and shoulder load; grip is context only."]], training: "Separate jumping, ball-skill, and strength sessions. Prioritize landing mechanics and knee/ankle control; reduce high-volume hitting/serving and include shoulder stability, recovery, and pain monitoring.", basis: "Volleyball metrics depend on position, age, and coaching observation and do not determine recruiting/admissions." }
+        }
+      };
+
       function getRecommendations(profile, measuredCount, text) {
         const age = Number(profile.ageBand);
         const level = age >= 17 && age <= 18 ? "university"
@@ -1402,6 +1517,10 @@
         ];
         document.getElementById("requirement-grid").innerHTML = details.map(([heading, copy]) => `
           <article class="requirement-card"><h3>${text[heading]}</h3><p>${text[copy]}</p></article>`).join("");
+        document.getElementById("requirement-grid").insertAdjacentHTML("beforeend", `
+          <article class="requirement-card"><h3>${text.schoolBudgetTitle}</h3><p>${level === "university" ? text.schoolBudgetUniversity : text.schoolBudgetSecondary}<br><strong>${text.schoolAidStatus}</strong></p></article>
+          <article class="requirement-card"><h3>${text.schoolDocumentsTitle}</h3><p>${level === "university" ? text.schoolDocumentsUniversity : text.schoolDocumentsSecondary}</p></article>
+          <article class="requirement-card"><h3>${text.schoolProcessTitle}</h3><p>${level === "university" ? text.schoolProcessUniversity : text.schoolProcessSecondary}</p></article>`);
         const supportingSources = level === "university"
           ? [...universitySportSources[region], ...universityVisaSources[region]]
           : sportAndVisaSources[region];
@@ -1448,6 +1567,14 @@
         }).join("");
         const recommendations = guidance.top.map(option => recommendationMarkup(option, report.profile, guidance, text)).join("");
         const profileFactors = `<section class="profile-match"><h4>${text.matchFactorsTitle}</h4><ul>${guidance.factors.map(factor => `<li>${factor}</li>`).join("")}</ul></section>`;
+        const sportProfile = sportProfiles[report.profile.sport]?.[language];
+        const sportReport = sportProfile ? `<section class="sport-report">
+          <h4>${language === "zh" ? "专项评估：" : "Sport-specific report:"} ${sportProfile.name}</h4>
+          <div class="metric-list">${sportProfile.metrics.map(([name, detail]) => `<div class="metric-item"><span>${name}</span><strong>${detail}</strong></div>`).join("")}</div>
+          <p class="sport-tip"><strong>${language === "zh" ? "训练建议：" : "Training guidance:"}</strong> ${sportProfile.training}</p>
+          <p class="sport-tip">${sportProfile.basis}</p>
+        </section>` : "";
+        const ipFeedback = `<section class="ip-card"><h3>${text.ipTitle}</h3><p>${text.ipIntro}</p><ul><li>${text.ipNeedGuardian}</li></ul></section>`;
         const bodyData = `<section class="body-data-report"><h4>${text.bodyDataReportTitle}</h4>
           <div><span>${text.bodyMassLabel}</span><strong>${formatMeasure(report.profile.bodyMass, text.kg, text, 1)}</strong></div>
           <div><span>${text.muscleMassLabel}</span><strong>${formatMeasure(report.profile.muscleMass, text.kg, text, 1)}</strong></div>
@@ -1457,6 +1584,8 @@
           <div class="score-grid" aria-label="${text.scoreAria}">${cards}</div>
           <div class="overall"><span>${text.equalWeight}</span><strong>${report.overall === null ? text.noScoresMeasured : `${report.overall} / 100`}</strong><small>${text.measuredCount.replace("{count}", report.measuredCount)}</small></div>
           ${bodyData}
+          ${sportReport}
+          ${ipFeedback}
           <section class="training-note"><h4>${text.trainingTitle}</h4><p>${text.trainingGuidance}</p></section>
           ${profileFactors}
           <h4 class="recommend-title">${text[guidance.titleKey]}</h4>
@@ -1515,6 +1644,7 @@
       form.addEventListener("input", updateVisualization);
       document.getElementById("demo-fill").addEventListener("click", () => {
         const demo = {
+          sport: "basketball",
           "age-band": "15",
           height: "178",
           wingspan: "184",
@@ -1537,6 +1667,22 @@
       document.getElementById("school-dialog").addEventListener("click", event => {
         if (event.target === event.currentTarget) event.currentTarget.close();
       });
+      document.getElementById("ip-feedback").addEventListener("click", () => {
+        const text = translations[language];
+        const selected = [...document.querySelectorAll('input[name="ipGoal"]:checked')].map(input => input.value);
+        if (!selected.length) {
+          document.getElementById("ip-feedback-output").textContent = text.ipFeedbackDefault;
+          return;
+        }
+        const outputs = {
+          profile: text.ipProfileOutput,
+          content: text.ipContentOutput,
+          sponsor: text.ipSponsorOutput,
+          community: text.ipCommunityOutput
+        };
+        document.getElementById("ip-feedback-output").innerHTML =
+          `${selected.map(value => outputs[value]).join("<br>")}<br>${text.ipNeedGuardian}`;
+      });
 
       form.addEventListener("submit", event => {
         event.preventDefault();
@@ -1556,6 +1702,7 @@
         const profile = {
           grades: values.get("grades"),
           english: values.get("english"),
+          sport: values.get("sport"),
           basketballExperience: values.get("basketballExperience"),
           region: values.get("region"),
           budget: values.get("budget"),
