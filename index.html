@@ -36,13 +36,27 @@
     .login-badge { display: inline-block; margin-bottom: 5px; color: var(--green); font-size: 8px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
     .login-brand h1 { margin: 0; max-width: none; font-size: 25px; line-height: 1.2; letter-spacing: -.04em; }
     .login-brand p { max-width: 390px; margin: 9px auto 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
-    .login-fields { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 25px; }
+    .login-fields { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 22px; }
+    .login-roles { margin: 0; padding: 0; border: 0; }
+    .login-roles legend { margin-bottom: 8px; color: var(--muted); font-size: 11px; font-weight: 750; }
+    .login-role-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .login-role-option { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 7px; border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--ink); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .login-role-option:has(input:checked) { border-color: var(--green); background: var(--soft-green); }
+    .login-role-option input { margin: 0; accent-color: var(--green); }
     .login-field label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 11px; font-weight: 750; }
     .login-field input { width: 100%; height: 46px; border: 1px solid var(--line); border-radius: 8px; padding: 0 12px; background: white; color: var(--ink); font: inherit; font-size: 13px; }
     .login-button { width: 100%; height: 46px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--green-dark); color: white; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
     .login-button:disabled { opacity: .48; cursor: not-allowed; }
     .login-status { margin: 1px 0 0; color: #69756e; font-size: 10px; line-height: 1.6; }
     .login-status.is-error { color: #a13b30; font-weight: 750; }
+    .role-dashboard { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 16px 0 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+    .role-dashboard-copy { min-width: 0; }
+    .role-dashboard-label { color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .role-dashboard h2 { margin: 4px 0 5px; font-size: 19px; }
+    .role-dashboard p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .role-dashboard-actions { display: flex; align-items: center; flex: 0 0 auto; gap: 8px; }
+    .role-dashboard-actions .button-primary { min-height: 40px; padding: 0 13px; font-size: 11px; }
+    .role-exit { min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--ink); font-size: 11px; font-weight: 700; cursor: pointer; }
     .topbar { height: 78px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(23,36,31,.1); }
     .brand { display: flex; align-items: center; flex: 0 1 auto; text-decoration: none; }
     .brand-logo { display: block; width: 160px; height: auto; object-fit: contain; mix-blend-mode: multiply; }
@@ -272,6 +286,10 @@
       .login-page { padding: 16px; }
       .login-card { padding: 66px 22px 24px; }
       .login-brand img { width: 185px; }
+      .login-role-options { gap: 5px; }
+      .login-role-option { gap: 4px; padding: 7px 4px; font-size: 10px; }
+      .role-dashboard { align-items: flex-start; flex-direction: column; padding: 15px; }
+      .role-dashboard-actions { width: 100%; flex-wrap: wrap; }
       .hero { display: flex; flex-direction: column; align-items: stretch; gap: 25px; padding: 39px 0 28px; }
       h1 { font-size: clamp(43px, 13vw, 60px); }
       .hero-copy { font-size: 13px; }
@@ -319,12 +337,30 @@
       <button id="login-language-toggle" class="language-toggle" type="button" aria-label="Switch to English" aria-pressed="false" data-i18n-aria="languageToggleAria">English</button>
       <div class="login-brand">
         <img id="login-logo" alt="NEXTGEN SPORTS">
-        <span class="login-badge" data-i18n="loginDemoBadge">演示入口</span>
+        <span class="login-badge" data-i18n="loginDemoBadge">模拟登录 · 演示</span>
         <h1 id="login-title" data-i18n="loginTitle">欢迎来到 NEXTGEN SPORTS</h1>
         <p data-i18n="loginIntro">为青少年运动员及家庭提供篮球评估、成长规划和升学探索。</p>
       </div>
-      <button type="button" class="login-button" id="login-demo" data-i18n="loginButton">进入网站（演示）</button>
-      <p class="login-status" id="login-status" role="status" data-i18n="loginStatus">演示入口，不提供身份验证或访问控制；无需填写或保存任何登录信息。</p>
+      <form class="login-fields" id="login-form" autocomplete="off" novalidate>
+        <fieldset class="login-roles">
+          <legend data-i18n="loginRoleLegend">选择登录身份</legend>
+          <div class="login-role-options">
+            <label class="login-role-option"><input type="radio" name="demo-role" value="athlete" required><span data-i18n="roleAthlete">球员</span></label>
+            <label class="login-role-option"><input type="radio" name="demo-role" value="coach"><span data-i18n="roleCoach">教练员</span></label>
+            <label class="login-role-option"><input type="radio" name="demo-role" value="parent"><span data-i18n="roleParent">家长</span></label>
+          </div>
+        </fieldset>
+        <div class="login-field">
+          <label for="login-username" data-i18n="loginUsername">用户名</label>
+          <input id="login-username" name="username" type="text" autocomplete="off" required>
+        </div>
+        <div class="login-field">
+          <label for="login-password" data-i18n="loginPassword">密码</label>
+          <input id="login-password" name="password" type="password" autocomplete="new-password" required>
+        </div>
+        <button type="submit" class="login-button" id="login-demo" data-i18n="loginButton" disabled>进入对应系统（演示）</button>
+        <p class="login-status" id="login-status" role="status" data-i18n="loginStatus">仅为角色入口演示：任意非空用户名和密码即可继续，不会验证、保存或发送凭据；这不是身份验证或访问控制。</p>
+      </form>
     </section>
   </main>
   <div class="shell" id="site-app" hidden>
@@ -341,6 +377,17 @@
         <a class="top-cta" href="#assessment"><span data-i18n="navCta">开始评估</span> <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
+    <section id="role-dashboard" class="role-dashboard" aria-live="polite" hidden>
+      <div class="role-dashboard-copy">
+        <span class="role-dashboard-label" id="role-dashboard-label" data-i18n="roleDashboardLabel">角色演示</span>
+        <h2 id="role-dashboard-title"></h2>
+        <p id="role-dashboard-copy"></p>
+      </div>
+      <div class="role-dashboard-actions">
+        <a id="role-dashboard-action" class="button-primary" href="#assessment"></a>
+        <button id="exit-demo" class="role-exit" type="button" data-i18n="exitDemo">退出演示</button>
+      </div>
+    </section>
     <p class="backend-status" id="backend-status" role="status" aria-live="polite"></p>
 
     <main>
@@ -634,12 +681,62 @@
       const languageToggles = document.querySelectorAll(".language-toggle");
       const loginScreen = document.getElementById("login-screen");
       const siteApp = document.getElementById("site-app");
+      const loginForm = document.getElementById("login-form");
+      const loginUsername = document.getElementById("login-username");
+      const loginPassword = document.getElementById("login-password");
+      const loginButton = document.getElementById("login-demo");
+      const roleDashboard = document.getElementById("role-dashboard");
       const brandLogo = document.querySelector(".brand-logo");
       document.getElementById("login-logo").src = brandLogo.src;
-      document.getElementById("login-demo").addEventListener("click", () => {
+      let activeDemoRole = null;
+      const roleViews = {
+        athlete: { title: "roleAthleteDashboardTitle", copy: "roleAthleteDashboardCopy", action: "roleAthleteDashboardAction", href: "#athlete-profile" },
+        coach: { title: "roleCoachDashboardTitle", copy: "roleCoachDashboardCopy", action: "roleCoachDashboardAction", href: "#assessment" },
+        parent: { title: "roleParentDashboardTitle", copy: "roleParentDashboardCopy", action: "roleParentDashboardAction", href: "#pathways" }
+      };
+      const updateLoginButton = () => {
+        const roleSelected = loginForm.querySelector('input[name="demo-role"]:checked');
+        loginButton.disabled = !roleSelected || !loginUsername.value.trim() || !loginPassword.value.trim();
+      };
+      const renderRoleDashboard = () => {
+        if (!activeDemoRole) return;
+        const text = translations[language];
+        const view = roleViews[activeDemoRole];
+        document.getElementById("role-dashboard-label").textContent =
+          `${text.roleDashboardLabel} · ${text[`role${activeDemoRole[0].toUpperCase()}${activeDemoRole.slice(1)}`]}`;
+        document.getElementById("role-dashboard-title").textContent = text[view.title];
+        document.getElementById("role-dashboard-copy").textContent = text[view.copy];
+        const action = document.getElementById("role-dashboard-action");
+        action.textContent = text[view.action];
+        action.href = view.href;
+        roleDashboard.hidden = false;
+      };
+      loginForm.addEventListener("input", updateLoginButton);
+      loginForm.addEventListener("change", updateLoginButton);
+      loginForm.addEventListener("submit", event => {
+        event.preventDefault();
+        if (loginButton.disabled) return;
+        activeDemoRole = loginForm.querySelector('input[name="demo-role"]:checked').value;
+        loginUsername.value = "";
+        loginPassword.value = "";
+        loginForm.querySelectorAll('input[name="demo-role"]').forEach(input => { input.checked = false; });
+        updateLoginButton();
         loginScreen.hidden = true;
         siteApp.hidden = false;
+        renderRoleDashboard();
         siteApp.querySelector(".brand").focus();
+      });
+      document.getElementById("exit-demo").addEventListener("click", () => {
+        activeDemoRole = null;
+        loginForm.reset();
+        loginUsername.value = "";
+        loginPassword.value = "";
+        updateLoginButton();
+        roleDashboard.hidden = true;
+        siteApp.hidden = true;
+        loginScreen.hidden = false;
+        loginScreen.scrollIntoView();
+        loginForm.querySelector('input[name="demo-role"]').focus();
       });
       const clamp = (value, min, max) => Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100));
       const inverse = (value, fast, slow) => clamp((slow - value) / (slow - fast) * 100, 0, 100);
@@ -652,10 +749,22 @@
         zh: {
           pageTitle: "NEXTGEN SPORTS — 青少年篮球评估与成长规划",
           pageDescription: "NEXTGEN SPORTS 帮助青少年运动员与家庭开展篮球评估、成长规划和升学探索。",
-          loginDemoBadge: "演示入口", loginTitle: "欢迎来到 NEXTGEN SPORTS",
+          loginDemoBadge: "模拟登录 · 演示", loginTitle: "欢迎来到 NEXTGEN SPORTS",
           loginIntro: "为青少年运动员及家庭提供篮球评估、成长规划和升学探索。",
-          loginButton: "进入网站（演示）",
-          loginStatus: "演示入口，不提供身份验证或访问控制；无需填写或保存任何登录信息。",
+          loginRoleLegend: "选择登录身份", roleAthlete: "球员", roleCoach: "教练员", roleParent: "家长",
+          loginUsername: "用户名", loginPassword: "密码",
+          loginButton: "进入对应系统（演示）",
+          loginStatus: "仅为角色入口演示：任意非空用户名和密码即可继续，不会验证、保存或发送凭据；这不是身份验证或访问控制。",
+          roleDashboardLabel: "角色演示", roleAthleteDashboardTitle: "运动员成长空间",
+          roleAthleteDashboardCopy: "查看初步评估、真实记录与个人成长目标。演示数据仅保留在当前页面会话。",
+          roleAthleteDashboardAction: "查看运动员档案",
+          roleCoachDashboardTitle: "教练员工具演示",
+          roleCoachDashboardCopy: "了解评估项目和数据来源说明。本演示不提供球员名单、真实记录或教练专属权限。",
+          roleCoachDashboardAction: "查看评估表单",
+          roleParentDashboardTitle: "家长成长规划",
+          roleParentDashboardCopy: "与青少年一起查看评估说明、成长目标和升学路径。不会连接真实账号或云端档案。",
+          roleParentDashboardAction: "查看升学路径",
+          exitDemo: "退出演示",
           brandAria: "NEXTGEN SPORTS 首页", navAria: "主导航", languageToggleAria: "切换为英文",
           navAssessment: "评估", navPathways: "升学路径", navSources: "官方信息", navCta: "开始评估",
           heroEyebrow: "迈出更明智的下一步", heroTitle: "读懂你的球技。<br>规划你的<em>下一站。</em>",
@@ -865,10 +974,22 @@
         en: {
           pageTitle: "NEXTGEN SPORTS — Basketball assessment and athlete development",
           pageDescription: "NEXTGEN SPORTS helps young athletes and families explore basketball assessment, development goals, and study pathways.",
-          loginDemoBadge: "DEMO ENTRY", loginTitle: "Welcome to NEXTGEN SPORTS",
+          loginDemoBadge: "DEMO ROLE LOGIN", loginTitle: "Welcome to NEXTGEN SPORTS",
           loginIntro: "Basketball assessment, development planning, and study pathways for young athletes and families.",
-          loginButton: "Enter site (demo)",
-          loginStatus: "Demo entry only. This is not authentication or access control; no login details are requested or saved.",
+          loginRoleLegend: "Choose a demo role", roleAthlete: "Athlete", roleCoach: "Coach", roleParent: "Parent",
+          loginUsername: "Username", loginPassword: "Password",
+          loginButton: "Enter role demo",
+          loginStatus: "Demo role entry only: any non-empty username and password can continue. Credentials are not checked, saved, or sent; this is not authentication or access control.",
+          roleDashboardLabel: "Role demo", roleAthleteDashboardTitle: "Athlete development space",
+          roleAthleteDashboardCopy: "Explore the first-look assessment, actual records, and personal goals. Demo data stays only in this page session.",
+          roleAthleteDashboardAction: "View athlete profile",
+          roleCoachDashboardTitle: "Coach tools demo",
+          roleCoachDashboardCopy: "Review assessment sections and data provenance. This demo provides no player roster, real records, or coach-only permissions.",
+          roleCoachDashboardAction: "View assessment form",
+          roleParentDashboardTitle: "Parent planning space",
+          roleParentDashboardCopy: "Review assessment guidance, development goals, and study pathways with a young athlete. No real account or cloud profile is connected.",
+          roleParentDashboardAction: "View study pathways",
+          exitDemo: "Exit demo",
           brandAria: "NEXTGEN SPORTS home", navAria: "Main navigation", languageToggleAria: "Switch to Simplified Chinese",
           navAssessment: "Assessment", navPathways: "Study pathways", navSources: "Official sources", navCta: "Start assessment",
           heroEyebrow: "A smarter next step", heroTitle: "Your game.<br>Plan your <em>next court.</em>",
@@ -1100,6 +1221,7 @@
           toggle.setAttribute("aria-label", text.languageToggleAria);
           toggle.setAttribute("aria-pressed", String(language === "en"));
         });
+        renderRoleDashboard();
         if (lastReport) renderReport(lastReport);
         updateVisualization();
         if (dialogRegion && document.getElementById("school-dialog").open) showSchoolDetails(dialogRegion);
